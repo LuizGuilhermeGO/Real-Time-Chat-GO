@@ -16,7 +16,9 @@ btnTest.addEventListener("click", () =>{
 stableConn.onmessage = function(event){
     outMessage.innerHTML = event.data   
 }
-
+stableConn.addEventListener("close", () => {
+    stableConn.send("Cliente Desconectou")
+})
 // stableConn.onclose = function(){
 //     console.log("WebSocket connection closed, retrying...");
 //     setTimeout(stableConn, 1000);

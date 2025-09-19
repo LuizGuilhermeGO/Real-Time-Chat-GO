@@ -1,8 +1,7 @@
 package main
 
 import (
-	"fmt"
-	"log"
+	"WebSock/server"
 	"net/http"
 
 	"github.com/gorilla/websocket"
@@ -26,29 +25,6 @@ var status = websocket.Upgrader{
 func main() {
 	//Mux não vai
 	//var server = http.NewServeMux()
-	http.HandleFunc("/ws", handler)
+	http.HandleFunc("/ws", server.Ok)
 	http.ListenAndServe(":8080", nil)
-}
-func handler(w http.ResponseWriter, r *http.Request) {
-
-	conn, err := status.Upgrade(w, r, nil)
-	conn.PingHandler()
-	if err != nil {
-		log.Fatalln(err)
-	}
-	defer conn.Close()
-	fmt.Println(conn.RemoteAddr())
-	//Reads The Message
-	mt, message, err := conn.ReadMessage()
-	//mt stands for message type
-	if err != nil {
-		log.Fatalln(err)
-	}
-	//conn.NextReader()
-	fmt.Println(string(message))
-	//Writes The Message
-	if err := conn.WriteMessage(mt, message); err != nil {
-		panic(err)
-	}
-
 }
