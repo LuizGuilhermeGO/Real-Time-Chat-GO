@@ -10,11 +10,15 @@ stableConn.addEventListener("open", () => {
 //     console.log(`Connect to ${stableConn.url}`);
 // }
 btnTest.addEventListener("click", () =>{
-    console.log(test.value);
+    //console.log(test.value);
     stableConn.send(test.value)
 })
 stableConn.onmessage = function(event){
-    outMessage.innerHTML = event.data   
+    let li = document.createElement("li")
+    li.textContent = event.data
+    console.log(event.data)
+    outMessage.appendChild(li)
+    //outMessage.innerHTML = event.data   
 }
 stableConn.addEventListener("close", () => {
     stableConn.send("Cliente Desconectou")

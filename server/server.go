@@ -19,13 +19,19 @@ func Ok(w http.ResponseWriter, r *http.Request) {
 	log.Println(cli.ConnId.RemoteAddr())
 	addNewUser(cli)
 	showActives(activeUsers)
-	mt, p, err := cli.ConnId.ReadMessage()
-	if err != nil {
-		log.Fatalln(err)
+	for {
+		mt, p, err := cli.ConnId.ReadMessage()
+		if err != nil {
+			break
+		}
+		for user := range activeUsers {
+			err := activeUsers[user].ConnId.WriteMessage(mt, p)
+			if err != nil {
+				break
+			}
+		}
 	}
-	for user := range activeUsers {
-		activeUsers[user].ConnId.WriteMessage(mt, p)
-	}
+	//io.Copy()
 	/*
 		for {
 			_, _, err := conn.NextReader()
