@@ -1,6 +1,6 @@
-var test = document.getElementById("inTest");
-var btnTest = document.getElementById("btnTest");
-var outMessage = document.getElementById("outMessage");
+let test = document.getElementById("inTest");
+let btnTest = document.getElementById("btnTest");
+let outMessage = document.getElementById("outMessage");
 const stableConn = new WebSocket("ws://localhost:8080/ws");
 
 stableConn.addEventListener("open", () => {
